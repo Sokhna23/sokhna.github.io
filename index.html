@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sokhna — Science des données & cybersécurité</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff8fa;--surface:#ffffff;--text:#1d1f3a;--muted:#5f6384;--teal:#2b4acb;--gold:#e8542b;--line:#f2dde6;--chip:#fdeaf2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132a;--surface:#1b1d3a;--text:#f3f1fa;--muted:#aeb0cf;--teal:#9db4ff;--gold:#ff9a6b;--line:#2f3159;--chip:#26294d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12132a;--surface:#1b1d3a;--text:#f3f1fa;--muted:#aeb0cf;--teal:#9db4ff;--gold:#ff9a6b;--line:#2f3159;--chip:#26294d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:22px;padding:14px 16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+nav a:hover{color:var(--teal)}
+.hero{background:linear-gradient(135deg,#1e2a78 0%,#c2307a 58%,#f26b3a 100%);color:#fff;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-40px;top:0;height:100%;width:60%;opacity:.35}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px;position:relative}
+.hero .wrap{padding-top:88px;padding-bottom:96px}
+.kicker{color:#ffd0a6;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 14px}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.05;margin:0 0 18px}
+.hero .lead{font-size:1.18rem;max-width:560px;color:#ffe6ef;margin:0 0 30px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;margin:0 10px 10px 0;background:#fff;color:#a01d5c}
+.btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+section{padding:68px 0 0}
+h2{font-size:1.9rem;margin:0 0 8px}
+h2::after{content:"";display:block;width:54px;height:4px;border-radius:2px;background:var(--gold);margin-top:10px}
+.sub{color:var(--muted);margin:14px 0 28px;max-width:620px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:0 0 4px;font-size:1.2rem}
+.meta{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:10px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.chip{display:inline-block;font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--chip);color:var(--text);margin:0 6px 6px 0;font-weight:500}
+.feature{border-left:5px solid var(--teal);padding:30px}
+.feature h3{font-size:1.55rem}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:6px 0 18px}
+.stats div{font-size:13px;color:var(--muted)}
+.stats b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.7rem;color:var(--teal);line-height:1.1}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:18px}
+.skillrow{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.skillrow h3{font-size:1rem;margin:0 0 12px;color:var(--teal)}
+.about{display:grid;gap:28px;grid-template-columns:1.6fr 1fr}
+@media (max-width:720px){.about{grid-template-columns:1fr}.hero svg{width:100%;opacity:.18}}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.facts li b{color:var(--text);display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.tl div{position:relative;margin-bottom:22px}
+.tl div::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:15px}
+.contact{text-align:center}
+.contact h2::after{margin-left:auto;margin-right:auto}
+.contact .btn{background:var(--teal);color:var(--bg)}
+.contact .btn.alt{background:transparent;color:var(--teal);border-color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 40px}
+</style>
+</head>
+<body>
+<nav><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+
+<header class="hero">
+<svg viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#ffd6e6" stroke-width="1.5">
+<path d="M60 80L170 140L120 260L250 220L330 90M170 140L250 220M120 260L90 350L250 220L340 320M330 90L340 320"/>
+<g fill="#ffd6e6" stroke="none"><circle cx="60" cy="80" r="7"/><circle cx="170" cy="140" r="10"/><circle cx="120" cy="260" r="8"/><circle cx="250" cy="220" r="12"/><circle cx="330" cy="90" r="7"/><circle cx="90" cy="350" r="6"/><circle cx="340" cy="320" r="9"/></g>
+</svg>
+<div class="wrap">
+<p class="kicker">Science des données · Cybersécurité · IA</p>
+<h1>Sokhna</h1>
+<p class="lead">J’apprends aux machines à se défendre : de l’apprentissage par renforcement à la détection d’intrusions, je transforme les données en décisions de sécurité.</p>
+<a class="btn" href="#projets">Voir mes projets</a><a class="btn alt" href="#contact">Me contacter</a>
+</div>
+</header>
+
+<main class="wrap">
+<section id="apropos">
+<h2>À propos</h2>
+<div class="about" style="margin-top:22px">
+<div>
+<p>Originaire du Sénégal et installée en Outaouais, j’ai fait ma maîtrise en Science et technologie de l’information à l’Université du Québec en Outaouais (UQO). Mon essai explore l’apprentissage par renforcement hiérarchique appliqué à la défense de réseaux.</p>
+<p>Ce qui me motive : relier la rigueur des modèles d’IA aux enjeux concrets de sécurité, puis expliquer clairement ce que les données racontent. Je cherche un poste permanent à temps plein en science des données ou en cybersécurité.</p>
+</div>
+<ul class="facts">
+<li><b>Base</b>Gatineau / Outaouais, Québec</li>
+<li><b>Langues</b>Français · Anglais</li>
+<li><b>Recherche</b>Science des données, cybersécurité</li>
+<li><b>Formation</b>Maîtrise, UQO</li>
+</ul>
+</div>
+</section>
+
+<section id="projets">
+<h2>Projets</h2>
+<p class="sub">Une sélection de mes travaux académiques et d’équipe, du plus récent au plus formateur.</p>
+
+<div class="card feature">
+<div class="meta">ESSAI DE MAÎTRISE · UQO</div>
+<h3>H-DQN : défense réseau par apprentissage par renforcement hiérarchique</h3>
+<p>Conception et évaluation d’une architecture hiérarchique où un méta-agent DQN coordonne six agents spécialisés (Sleep, Monitor, Analyse, Remove, Restore, Misinform) dans l’environnement CybORG du CAGE Challenge 1. Les agents sont entraînés en deux phases contre deux adversaires, B_lineAgent et RedMeanderAgent, puis comparés à un DQN monolithique. Le travail inclut l’analyse des comportements appris et le diagnostic des écarts de performance, ainsi que la rédaction d’un rapport complet en LaTeX.</p>
+<div class="stats">
+<div><b>6</b>agents spécialisés</div>
+<div><b>52 / 54</b>observations / actions</div>
+<div><b>2</b>adversaires</div>
+</div>
+<span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">DQN</span><span class="chip">H-DQN</span><span class="chip">CybORG</span><span class="chip">LaTeX</span>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="meta">PROJET D’ÉQUIPE · CYBERSÉCURITÉ</div>
+<h3>Détection d’intrusions IoT</h3>
+<p>Réseau de neurones à propagation avant pour classer des attaques (binaire et multiclasse), comparé à un SVM. Environ 99,93 % d’exactitude en entraînement et 99,94 % en validation.</p>
+<span class="chip">Python</span><span class="chip">Deep learning</span><span class="chip">SVM</span>
+</div>
+<div class="card">
+<div class="meta">MODÉLISATION PRÉDICTIVE</div>
+<h3>Prédiction de performance en F1</h3>
+<p>Modèles de classification pour prédire la performance de pilotes. Meilleur résultat avec un SVC : AUC-ROC de 0,86.</p>
+<span class="chip">scikit-learn</span><span class="chip">Classification</span><span class="chip">AUC-ROC</span>
+</div>
+<div class="card">
+<div class="meta">PROJET D’ÉQUIPE · GESTION DE PROJET</div>
+<h3>Plan de faisabilité d’un parc à thème</h3>
+<p>Étude de faisabilité d’un parc d’attractions thématique à Gatineau. J’ai rédigé les sections 2, 3 et 4 : sources citées, objectifs SMART et tableau des permis requis.</p>
+<span class="chip">Analyse de marché</span><span class="chip">SMART</span><span class="chip">Rédaction</span>
+</div>
+<div class="card">
+<div class="meta">COURS · UQO</div>
+<h3>Conception de projet (MGP 7112)</h3>
+<p>Matrice d’information de projet (MIP), cadre logique, gestion des risques et clôture, appliqués à une étude de cas complète.</p>
+<span class="chip">MIP</span><span class="chip">Cadre logique</span><span class="chip">Risques</span>
+</div>
+<div class="card">
+<div class="meta">BACCALAURÉAT · BEM DAKAR</div>
+<h3>Intelligence d’affaires et visualisation</h3>
+<p>Prise en main de Tableau, Power BI et QlikView pour transformer des données en tableaux de bord lisibles.</p>
+<span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">QlikView</span>
+</div>
+</div>
+</section>
+
+<section id="competences">
+<h2>Compétences</h2>
+<div class="skillrow" style="margin-top:26px">
+<div class="card"><h3>Science des données</h3><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">scikit-learn</span><span class="chip">Apprentissage automatique</span></div>
+<div class="card"><h3>IA et cybersécurité</h3><span class="chip">PyTorch</span><span class="chip">DQN / RL</span><span class="chip">Cybersécurité basée sur l’IA</span><span class="chip">Cryptographie</span></div>
+<div class="card"><h3>Visualisation et gestion</h3><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Gestion de projet</span><span class="chip">LaTeX</span><span class="chip">Éthique de la recherche (EPTC 2)</span></div>
+</div>
+</section>
+
+<section id="parcours">
+<h2>Parcours</h2>
+<div class="tl" style="margin-top:28px">
+<div><b>Maîtrise en Science et technologie de l’information</b><span>Université du Québec en Outaouais (UQO)</span></div>
+<div><b>Hôtesse, Restaurant Arôme, Hilton Lac-Leamy</b><span>Service à la clientèle, travail d’équipe, sens des responsabilités</span></div>
+<div><b>Baccalauréat, BEM Dakar</b><span>Sénégal, avec un cours de BI et de visualisation de données</span></div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Travaillons ensemble</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto">Je suis ouverte aux postes en science des données et en cybersécurité. Écrivez-moi, je réponds avec plaisir.</p>
+<a class="btn" href="mailto:sokhnadiarrambaye23@gmail.com">Écrire un courriel</a>
+<a class="btn alt" href="https://www.linkedin.com/in/votre-profil">LinkedIn</a>
+<a class="btn alt" href="https://github.com/votre-profil">GitHub</a>
+</section>
+</main>
+<footer>© 2026 Sokhna · Gatineau, Québec</footer>
+</body>
+</html>
