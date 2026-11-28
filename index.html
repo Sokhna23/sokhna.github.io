@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sokhna — Science des données & cybersécurité</title>
+<title>Sokhna — Science des données &amp; cybersécurité</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#fff8fa;--surface:#ffffff;--text:#1d1f3a;--muted:#5f6384;--teal:#2b4acb;--gold:#e8542b;--line:#f2dde6;--chip:#fdeaf2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -57,10 +57,14 @@ h2::after{content:"";display:block;width:54px;height:4px;border-radius:2px;backg
 .contact .btn{background:var(--teal);color:var(--bg)}
 .contact .btn.alt{background:transparent;color:var(--teal);border-color:var(--teal)}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 40px}
+
+html[lang="fr"] .en,html[lang="en"] .fr{display:none}
+.sw{border:1.5px solid var(--teal);border-radius:999px;padding:1px 12px;color:var(--teal)!important;font-weight:600!important}
 </style>
 </head>
 <body>
-<nav><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<div class="fr" lang="fr">
+<nav><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><a href="#" class="sw" data-l="en">EN</a></nav>
 
 <header class="hero">
 <svg viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#ffd6e6" stroke-width="1.5">
@@ -164,10 +168,140 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 40p
 <h2>Travaillons ensemble</h2>
 <p class="sub" style="margin-left:auto;margin-right:auto">Je suis ouverte aux postes en science des données et en cybersécurité. Écrivez-moi, je réponds avec plaisir.</p>
 <a class="btn" href="mailto:sokhnadiarrambaye23@gmail.com">Écrire un courriel</a>
+<a class="btn alt" href="https://www.linkedin.com/in/votre-profil">LinkedIn</a>
+<a class="btn alt" href="https://github.com/Sokhna23">GitHub</a>
+</section>
+</main>
+<footer>© 2026 Sokhna · Gatineau, Québec</footer>
+</div>
+<div class="en" lang="en">
+<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact-en">Contact</a><a href="#" class="sw" data-l="fr">FR</a></nav>
+
+<header class="hero">
+<svg viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#ffd6e6" stroke-width="1.5">
+<path d="M60 80L170 140L120 260L250 220L330 90M170 140L250 220M120 260L90 350L250 220L340 320M330 90L340 320"/>
+<g fill="#ffd6e6" stroke="none"><circle cx="60" cy="80" r="7"/><circle cx="170" cy="140" r="10"/><circle cx="120" cy="260" r="8"/><circle cx="250" cy="220" r="12"/><circle cx="330" cy="90" r="7"/><circle cx="90" cy="350" r="6"/><circle cx="340" cy="320" r="9"/></g>
+</svg>
+<div class="wrap">
+<p class="kicker">Data Science · Cybersecurity · AI</p>
+<h1>Sokhna</h1>
+<p class="lead">I teach machines to defend: from reinforcement learning to intrusion detection, I turn data into security decisions.</p>
+<a class="btn" href="#projects">View my projects</a><a class="btn alt" href="#contact-en">Get in touch</a>
+</div>
+</header>
+
+<main class="wrap">
+<section id="about">
+<h2>About</h2>
+<div class="about" style="margin-top:22px">
+<div>
+<p>Originally from Senegal and now based in the Outaouais region, I completed my Master’s in Information Science and Technology at the Université du Québec en Outaouais (UQO). My thesis explores hierarchical reinforcement learning applied to network defense.</p>
+<p>What drives me: connecting the rigor of AI models to real security challenges, then explaining clearly what the data says. I am looking for a permanent full-time role in data science or cybersecurity.</p>
+</div>
+<ul class="facts">
+<li><b>Based in</b>Gatineau / Outaouais, Québec</li>
+<li><b>Languages</b>French · English</li>
+<li><b>Looking for</b>Data science, cybersecurity</li>
+<li><b>Education</b>Master’s degree, UQO</li>
+</ul>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p class="sub">A selection of my academic and team projects, from the most recent to the most formative.</p>
+
+<div class="card feature">
+<div class="meta">MASTER’S THESIS · UQO</div>
+<h3>H-DQN: Network Defense with Hierarchical Reinforcement Learning</h3>
+<p>Design and evaluation of a hierarchical architecture in which a DQN meta-agent coordinates six specialized agents (Sleep, Monitor, Analyse, Remove, Restore, Misinform) in the CybORG environment of CAGE Challenge 1. The agents are trained in two phases against two adversaries, B_lineAgent and RedMeanderAgent, then compared with a monolithic DQN. The work includes analysis of the learned behaviors, diagnosis of performance gaps, and a full report written in LaTeX.</p>
+<div class="stats">
+<div><b>6</b>specialized agents</div>
+<div><b>52 / 54</b>observations / actions</div>
+<div><b>2</b>adversaries</div>
+</div>
+<span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">DQN</span><span class="chip">H-DQN</span><span class="chip">CybORG</span><span class="chip">LaTeX</span>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="meta">TEAM PROJECT · CYBERSECURITY</div>
+<h3>IoT Intrusion Detection</h3>
+<p>Feed-forward neural network to classify attacks (binary and multi-class), compared with an SVM. About 99.93% training accuracy and 99.94% validation accuracy.</p>
+<span class="chip">Python</span><span class="chip">Deep learning</span><span class="chip">SVM</span>
+</div>
+<div class="card">
+<div class="meta">PREDICTIVE MODELING</div>
+<h3>F1 Driver Performance Prediction</h3>
+<p>Classification models to predict driver performance. Best result with an SVC: an AUC-ROC of 0.86.</p>
+<span class="chip">scikit-learn</span><span class="chip">Classification</span><span class="chip">AUC-ROC</span>
+</div>
+<div class="card">
+<div class="meta">TEAM PROJECT · PROJECT MANAGEMENT</div>
+<h3>Theme Park Feasibility Plan</h3>
+<p>Feasibility study for a themed amusement park in Gatineau. I wrote sections 2, 3 and 4: cited sources, SMART objectives and a table of required permits.</p>
+<span class="chip">Market analysis</span><span class="chip">SMART</span><span class="chip">Writing</span>
+</div>
+<div class="card">
+<div class="meta">COURSE · UQO</div>
+<h3>Project Design (MGP 7112)</h3>
+<p>Project information matrix (MIP), logical framework, risk management and project closure, applied to a full case study.</p>
+<span class="chip">MIP</span><span class="chip">Logical framework</span><span class="chip">Risk</span>
+</div>
+<div class="card">
+<div class="meta">BACHELOR’S · BEM DAKAR</div>
+<h3>Business Intelligence & Visualization</h3>
+<p>Hands-on work with Tableau, Power BI and QlikView to turn data into clear dashboards.</p>
+<span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">QlikView</span>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skillrow" style="margin-top:26px">
+<div class="card"><h3>Data science</h3><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">scikit-learn</span><span class="chip">Machine learning</span></div>
+<div class="card"><h3>AI & cybersecurity</h3><span class="chip">PyTorch</span><span class="chip">DQN / RL</span><span class="chip">AI-driven cybersecurity</span><span class="chip">Cryptography</span></div>
+<div class="card"><h3>Visualization & management</h3><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Project management</span><span class="chip">LaTeX</span><span class="chip">Research ethics (TCPS 2)</span></div>
+</div>
+</section>
+
+<section id="background">
+<h2>Background</h2>
+<div class="tl" style="margin-top:28px">
+<div><b>Master’s in Information Science and Technology</b><span>Université du Québec en Outaouais (UQO)</span></div>
+<div><b>Hostess, Restaurant Arôme, Hilton Lac-Leamy</b><span>Customer service, teamwork, sense of responsibility</span></div>
+<div><b>Bachelor’s degree, BEM Dakar</b><span>Senegal, including a course in BI and data visualization</span></div>
+</div>
+</section>
+
+<section id="contact-en" class="contact">
+<h2>Let’s work together</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto">I am open to roles in data science and cybersecurity. Write to me, I’d be happy to reply.</p>
+<a class="btn" href="mailto:sokhnadiarrambaye23@gmail.com">Send an email</a>
 <a class="btn alt" href="https://www.linkedin.com/in/sokhna-diarra-mbaye">LinkedIn</a>
 <a class="btn alt" href="https://github.com/Sokhna23">GitHub</a>
 </section>
 </main>
 <footer>© 2026 Sokhna · Gatineau, Québec</footer>
+</div>
+
+<script>
+(function(){
+var T={fr:'Sokhna — Science des données & cybersécurité',en:'Sokhna — Data Science & Cybersecurity'};
+function set(l){document.documentElement.lang=l;document.title=T[l];try{localStorage.setItem('lang',l)}catch(e){}}
+var l='';
+try{l=localStorage.getItem('lang')||''}catch(e){}
+var q=(location.search.match(/lang=(fr|en)/)||[])[1];
+if(q)l=q;
+if(l!=='fr'&&l!=='en'){l=(navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en'}
+set(l);
+document.addEventListener('click',function(ev){
+var a=ev.target.closest&&ev.target.closest('.sw');
+if(a){ev.preventDefault();set(a.getAttribute('data-l'));window.scrollTo(0,0)}
+});
+})();
+</script>
+
 </body>
 </html>
